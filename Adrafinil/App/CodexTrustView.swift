@@ -98,7 +98,7 @@ struct CodexTrustView: View {
             } label: {
                 Label("Re-check", systemImage: "arrow.clockwise")
             }
-            .buttonStyle(.glass)
+            .glassButtonStyle()
             .controlSize(.small)
         }
         .padding(Theme.Space.md)
@@ -128,7 +128,7 @@ struct CodexTrustView: View {
             }
             Spacer()
             Button(primaryTitle, action: onPrimary)
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .tint(Theme.awake)
                 .controlSize(.large)
         }

@@ -248,7 +248,7 @@ adrafinil version
 | `AdrafinilHelper` | Command-line tool | `AdrafinilHelper` | `glass.kagerou.adrafinil.helper` |
 | `AdrafinilCLI` | Command-line tool | `adrafinil` (lowercase) | `glass.kagerou.adrafinil.cli` |
 
-The unit tests live in the `AdrafinilShared` Swift package (`AdrafinilShared/Tests/`), run with `swift test` — there is no separate Xcode test-bundle target. `AdrafinilShared` is a local Swift package (`AdrafinilShared/Package.swift`); each target links it (no embed — it's a static library). The package declares a macOS 14 minimum so the shared code stays portable; the app and tools target macOS 26.4.
+The unit tests live in the `AdrafinilShared` Swift package (`AdrafinilShared/Tests/`), run with `swift test` — there is no separate Xcode test-bundle target. `AdrafinilShared` is a local Swift package (`AdrafinilShared/Package.swift`); each target links it (no embed — it's a static library). The package declares a macOS 14 minimum so the shared code stays portable; the app and tools target macOS 15.4 — the floor set by `isolated deinit`, which needs the macOS 15.4 Swift runtime. The Liquid Glass UI is `#available`-gated to macOS 26, with material fallbacks below (see `Adrafinil/App/DesignSystem/GlassComponents.swift`).
 
 The project uses **Xcode filesystem-synchronized groups** (`PBXFileSystemSynchronizedRootGroup`) for every target — files added or removed under a target's source folder are picked up automatically, with no file list in the pbxproj to maintain.
 
@@ -256,7 +256,7 @@ The project uses **Xcode filesystem-synchronized groups** (`PBXFileSystemSynchro
 
 Set at the project level (inherited by every target):
 
-- `MACOSX_DEPLOYMENT_TARGET = 26.4`
+- `MACOSX_DEPLOYMENT_TARGET = 15.4`
 - `SWIFT_VERSION = 6.0`
 
 Per-target (the app target carries these explicitly; the command-line tools get complete checking via the Swift 6 language mode):

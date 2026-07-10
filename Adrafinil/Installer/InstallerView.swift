@@ -63,7 +63,7 @@ struct InstallerView: View {
     private static let repoURL = URL(string: "https://github.com/kageroumado/adrafinil")!
 
     var body: some View {
-        GlassEffectContainer(spacing: Theme.Space.lg) {
+        GlassContainer(spacing: Theme.Space.lg) {
             VStack(alignment: .leading, spacing: Theme.Space.lg) {
                 switch step {
                 case .helper: helperStep.transition(Self.stepTransition)
@@ -180,7 +180,7 @@ struct InstallerView: View {
             HStack(spacing: Theme.Space.sm) {
                 if needsApproval {
                     Button("Open Login Items") { setup.openLoginItems() }
-                        .buttonStyle(.glass)
+                        .glassButtonStyle()
                 }
                 Spacer()
                 Button(continueTitle) {
@@ -191,7 +191,7 @@ struct InstallerView: View {
                         registerHelper()
                     }
                 }
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .controlSize(.large)
                 .disabled(registering || isTranslocated)
             }
@@ -355,7 +355,7 @@ struct InstallerView: View {
     private var installFooter: some View {
         // Own tight glass container so Skip and Install read as one connected control pair instead
         // of the stretched glass "bridge" they'd form inside the outer container.
-        GlassEffectContainer(spacing: Theme.Space.xs) {
+        GlassContainer(spacing: Theme.Space.xs) {
             HStack(spacing: Theme.Space.xs) {
                 if !isInstalling {
                     Spacer()
@@ -365,7 +365,7 @@ struct InstallerView: View {
                         Task { await setup.symlinkCLI() }
                         withAnimation(.smooth) { step = .done }
                     }
-                    .buttonStyle(.glass)
+                    .glassButtonStyle()
                     .transition(.opacity.combined(with: .scale(scale: 0.8, anchor: .trailing)))
                 }
                 Button { Task { await runInstall() } } label: {
@@ -380,7 +380,7 @@ struct InstallerView: View {
                         Text("Install")
                     }
                 }
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .tint(Theme.awake)
                 .disabled(isInstalling || selected.isEmpty)
                 .frame(maxWidth: isInstalling ? .infinity : nil)
@@ -411,7 +411,7 @@ struct InstallerView: View {
             // The captured window, not `keyWindow` — closing via the key window is a silent
             // no-op whenever this window isn't key (e.g. the user clicked elsewhere first).
             Button("Done") { (window ?? NSApp.keyWindow)?.close() }
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .controlSize(.large)
         }
         .frame(maxWidth: .infinity)
