@@ -4,11 +4,66 @@ import SwiftUI
 
 extension View {
     /// Wraps the view in a Liquid Glass card with Adrafinil's standard radius. Pass `tint` to give
-    /// the glass a warm cast (e.g. amber for the active hero).
+    /// the glass a warm cast (e.g. amber for the active hero). Before macOS 26 there is no Liquid
+    /// Glass, so the card falls back to a material fill carrying the same tint, edged with a
+    /// hairline stroke so it still reads as a bounded surface.
+    @ViewBuilder
     func glassCard(cornerRadius: CGFloat = Theme.Radius.card, tint: Color? = nil) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-        let glass: Glass = tint.map { .regular.tint($0) } ?? .regular
-        return glassEffect(glass, in: shape)
+        if #available(macOS 26.0, *) {
+            let glass: Glass = tint.map { .regular.tint($0) } ?? .regular
+            glassEffect(glass, in: shape)
+        } else {
+            background(shape.fill(tint ?? Color.clear))
+                .background(.regularMaterial, in: shape)
+                .overlay(shape.strokeBorder(.quaternary, lineWidth: 1))
+        }
+    }
+}
+
+/// `GlassEffectContainer` where Liquid Glass exists (macOS 26+), letting neighboring glass shapes
+/// blend and morph into each other; a plain passthrough on older systems, where the fallback
+/// material cards are independent surfaces and need no shared container.
+struct GlassContainer<Content: View>: View {
+    var spacing: CGFloat?
+    @ViewBuilder let content: () -> Content
+
+    init(spacing: CGFloat? = nil, @ViewBuilder content: @escaping () -> Content) {
+        self.spacing = spacing
+        self.content = content
+    }
+
+    var body: some View {
+        if #available(macOS 26.0, *) {
+            GlassEffectContainer(spacing: spacing, content: content)
+        } else {
+            content()
+        }
+    }
+}
+
+// MARK: - Glass button styles
+
+extension View {
+    /// `.buttonStyle(.glass)` on macOS 26; a capsule bordered button on older systems.
+    @ViewBuilder
+    func glassButtonStyle() -> some View {
+        if #available(macOS 26.0, *) {
+            buttonStyle(.glass)
+        } else {
+            buttonStyle(.bordered).buttonBorderShape(.capsule)
+        }
+    }
+
+    /// `.buttonStyle(.glassProminent)` on macOS 26; a capsule prominent bordered button on older
+    /// systems. The call site's `.tint` becomes the fill either way.
+    @ViewBuilder
+    func glassProminentButtonStyle() -> some View {
+        if #available(macOS 26.0, *) {
+            buttonStyle(.glassProminent)
+        } else {
+            buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
+        }
     }
 }
 

@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Adrafinil's design tokens. The visual identity is the **warm sun**: amber is the "awake / staying
 /// up" hue (accent), a cool moon-grey is idle, red signals a safety cutout. Surfaces lean on macOS
-/// Liquid Glass; these tokens keep radii, spacing, and color usage consistent across every view.
+/// Liquid Glass (with material fallbacks before macOS 26 — see `GlassComponents`); these tokens keep
+/// radii, spacing, and color usage consistent across every view.
 enum Theme {
     // MARK: - Palette
 

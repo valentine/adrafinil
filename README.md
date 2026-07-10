@@ -10,7 +10,7 @@
 
 [![kagerou.glass](https://img.shields.io/badge/kagerou.glass-ff5fa6?style=for-the-badge&logo=safari&logoColor=white)](https://kagerou.glass/adrafinil/)
 [![@kageroumado](https://img.shields.io/badge/@kageroumado-76e6e0?style=for-the-badge&logo=x&logoColor=0d0a10)](https://x.com/kageroumado)
-[![macOS Tahoe](https://img.shields.io/badge/macOS-Tahoe_26%2B-0d0a10?style=for-the-badge&logo=apple&logoColor=white)](#requirements)
+[![macOS](https://img.shields.io/badge/macOS-15.4%2B-0d0a10?style=for-the-badge&logo=apple&logoColor=white)](#requirements)
 
 <table>
   <tr>
@@ -70,13 +70,13 @@ moment that work finishes.
 
 ## Requirements
 
-- **macOS Tahoe 26.4.** That's what I build and test on; it likely runs on earlier 26.x, but I haven't tested it there.
-- **Xcode 26+** to build, with Swift 6 strict concurrency enabled.
+- **macOS 15.4 (Sequoia) or later.** On macOS 26 (Tahoe) the UI renders in Liquid Glass; on 15.x it falls back to material surfaces. The 15.4 floor comes from the Swift runtime features the daemon uses (`isolated deinit`).
+- **Xcode 26+** to build (the macOS 26 SDK is needed to compile the availability-gated Liquid Glass paths), with Swift 6 strict concurrency enabled.
 - Admin rights for the standard install (the privileged helper installs via `SMAppService`). A non-admin install path drops the CLI in `~/.local/bin` instead of `/usr/local/bin`.
 
 ## Download
 
-**[Download Adrafinil](https://github.com/kageroumado/adrafinil/releases/latest)** — a signed, notarized disk image. Open it, drag **Adrafinil** to Applications, and launch. The first launch asks for admin rights once to register the privileged helper. Requires macOS 26.4 or later.
+**[Download Adrafinil](https://github.com/kageroumado/adrafinil/releases/latest)** — a signed, notarized disk image. Open it, drag **Adrafinil** to Applications, and launch. The first launch asks for admin rights once to register the privileged helper. Requires macOS 15.4 or later.
 
 Prefer to build it yourself? See [Building](#building).
 

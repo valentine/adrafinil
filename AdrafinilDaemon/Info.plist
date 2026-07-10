@@ -13,7 +13,7 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>LSMinimumSystemVersion</key>
-    <string>14.0</string>
+    <string>15.4</string>
     <key>LSBackgroundOnly</key>
     <true/>
 </dict>
