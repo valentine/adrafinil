@@ -32,5 +32,6 @@
 # Preserve indentation on empty lines
 --trimwhitespace nonblank
 
-# Build artifacts and SPM checkouts — never format these.
---exclude .build,**/.build,build,DerivedData,.swiftpm
+# Build artifacts and SPM checkouts — never format these. AdrafinilUpdater carries verbatim
+# vendored Tiptoe sources (see AdrafinilUpdater/Package.swift), kept byte-identical to upstream.
+--exclude .build,**/.build,build,DerivedData,.swiftpm,AdrafinilUpdater

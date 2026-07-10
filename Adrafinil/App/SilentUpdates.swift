@@ -26,8 +26,19 @@ import TiptoeGitHub
 final class SilentUpdates {
     static let shared = SilentUpdates()
 
+    // Sequoia backport: the notify-only version check (`UpdateCheckService`) and the "what's new"
+    // release notes stay on upstream, so users still learn when a new upstream version ships; the
+    // in-place installer instead targets `installOwner`/`installRepo` below. See README-MACOS15.md.
     static let owner = "kageroumado"
     static let repo = "adrafinil"
+
+    /// The repository the in-place updater downloads DMGs from. Pointed at this backport fork, which
+    /// ships no DMGs (source-only — a signed, notarized release needs a paid Apple Developer
+    /// account), so the installer finds nothing to download and can never swap a Sequoia build for
+    /// one of upstream's macOS-26-only DMGs. Update Now surfaces "couldn't download" and the
+    /// releases-page link still points at upstream (via `owner`/`repo`) to rebuild from source.
+    static let installOwner = "valentine"
+    static let installRepo = "adrafinil"
 
     /// Matches `UpdateCheckService`'s own cadence — this app has never wanted to poll GitHub more
     /// often than once a day, and finding an update sooner would not install it sooner anyway.
@@ -61,7 +72,7 @@ final class SilentUpdates {
     )
 
     private init() {
-        github = TiptoeGitHub(owner: Self.owner, repo: Self.repo, checkInterval: Self.checkInterval)
+        github = TiptoeGitHub(owner: Self.installOwner, repo: Self.installRepo, checkInterval: Self.checkInterval)
             .gate("agents are being kept awake") { await Self.nothingIsBeingKeptAwake() }
         justUpdatedVersion = github.tiptoe.justUpdatedTo
     }
@@ -125,7 +136,7 @@ final class SilentUpdates {
                 // `checkNow`), so run the download through a one-shot instance. It shares
                 // Tiptoe's on-disk store, so a successful install still records "just updated"
                 // for the relaunch to announce.
-                let oneShot = TiptoeGitHub(owner: Self.owner, repo: Self.repo)
+                let oneShot = TiptoeGitHub(owner: Self.installOwner, repo: Self.installRepo)
                 await oneShot.checkNow()
                 guard oneShot.tiptoe.pending != nil else {
                     manualPhase = .failed("Couldn't download the update. Check your connection, or get it from the releases page.")

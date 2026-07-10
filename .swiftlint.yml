@@ -13,6 +13,8 @@ excluded:
   - .build
   - AdrafinilShared/.build
   - .swiftpm
+  # Verbatim vendored Tiptoe sources — kept byte-identical to upstream, not ours to lint.
+  - AdrafinilUpdater
 
 disabled_rules:
   # Formatting handled by SwiftFormat

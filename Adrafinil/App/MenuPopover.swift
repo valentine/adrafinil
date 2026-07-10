@@ -68,7 +68,7 @@ struct MenuPopover: View {
     private func content(now: Date) -> some View {
         let live = liveStatus(now: now)
         let hero = heroState(live, now: now)
-        GlassEffectContainer(spacing: Theme.Space.md) {
+        GlassContainer(spacing: Theme.Space.md) {
             VStack(alignment: .leading, spacing: Theme.Space.md) {
                 header
 
@@ -361,7 +361,7 @@ struct MenuPopover: View {
                 HStack(spacing: Theme.Space.sm) {
                     if let secondaryTitle, let secondaryAction {
                         Button(secondaryTitle, action: secondaryAction)
-                            .buttonStyle(.glass)
+                            .glassButtonStyle()
                             .controlSize(.large)
                             .frame(maxWidth: .infinity)
                     }
@@ -369,7 +369,7 @@ struct MenuPopover: View {
                         Button(action: primaryAction) {
                             Text(primaryTitle).frame(maxWidth: .infinity).foregroundStyle(Theme.onAwake)
                         }
-                        .buttonStyle(.glassProminent)
+                        .glassProminentButtonStyle()
                         .controlSize(.large)
                         .tint(Theme.awake)
                         .frame(maxWidth: .infinity)
@@ -605,7 +605,7 @@ struct MenuPopover: View {
                     Button { Task { await status.setPaused(true) } } label: {
                         Text("Let it sleep").frame(maxWidth: .infinity).foregroundStyle(Theme.onAwake)
                     }
-                    .buttonStyle(.glassProminent)
+                    .glassProminentButtonStyle()
                     .controlSize(.large)
                     .tint(Theme.awake)
                     .help("Pause Adrafinil — your Mac sleeps normally until you resume.")
@@ -616,7 +616,7 @@ struct MenuPopover: View {
                 Button { Task { await status.setPaused(false) } } label: {
                     Text("Keep your Mac awake").frame(maxWidth: .infinity).foregroundStyle(Theme.onAwake)
                 }
-                .buttonStyle(.glassProminent)
+                .glassProminentButtonStyle()
                 .controlSize(.large)
                 .tint(Theme.awake)
                 .help("Resume Adrafinil — let agents keep your Mac awake again.")
@@ -636,12 +636,12 @@ struct MenuPopover: View {
             Button(action: action) {
                 Text("Keep awake").frame(maxWidth: .infinity).foregroundStyle(Theme.onAwake)
             }
-            .buttonStyle(.glassProminent).controlSize(.large).tint(Theme.awake).help(help)
+            .glassProminentButtonStyle().controlSize(.large).tint(Theme.awake).help(help)
         } else {
             Button(action: action) {
                 Text("Keep awake").frame(maxWidth: .infinity)
             }
-            .buttonStyle(.glass).controlSize(.large).help(help)
+            .glassButtonStyle().controlSize(.large).help(help)
         }
     }
 
@@ -872,15 +872,15 @@ struct MenuPopover: View {
             // put and turns red.
             HStack(spacing: Theme.Space.sm) {
                 Spacer(minLength: 0)
-                GlassEffectContainer(spacing: Theme.Space.sm) {
+                GlassContainer(spacing: Theme.Space.sm) {
                     HStack(spacing: Theme.Space.sm) {
                         Button { confirmingQuit = false } label: { utilityIcon("arrow.uturn.backward") }
-                            .buttonStyle(.glass)
+                            .glassButtonStyle()
                             .help("Cancel")
                         Button { NSApp.terminate(nil) } label: {
                             utilityIcon("xmark").foregroundStyle(.white)
                         }
-                        .buttonStyle(.glassProminent)
+                        .glassProminentButtonStyle()
                         .tint(.red)
                         .help("Quit Adrafinil")
                     }
@@ -903,7 +903,7 @@ struct MenuPopover: View {
         HStack(spacing: Theme.Space.sm) {
             if let s { metaLabels(s) }
             Spacer(minLength: 0)
-            GlassEffectContainer(spacing: Theme.Space.sm) {
+            GlassContainer(spacing: Theme.Space.sm) {
                 HStack(spacing: Theme.Space.sm) {
                     SettingsLink { utilityIcon("gearshape") }
                         .help("Settings…")
@@ -914,7 +914,7 @@ struct MenuPopover: View {
                     }
                     .help("Quit Adrafinil")
                 }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .controlSize(.large)
             }
         }
