@@ -109,6 +109,30 @@ To confirm a build's floor, check the load command on any product binary:
 otool -l Adrafinil.app/Contents/MacOS/Adrafinil | grep -A4 LC_BUILD_VERSION   # expect: minos 15.4
 ```
 
+> ⚠️ **Never install the `CODE_SIGNING_ALLOWED=NO` compile-check build.** Skipping codesign leaves
+> the linker's fallback ad-hoc signatures, whose identifiers are `AdrafinilDaemon-<hex>` instead of
+> `AdrafinilDaemon` — and `CallerVerifier` (by design) rejects those, so the helper refuses the
+> daemon's XPC connections and nothing works. For a runnable unsigned build, use a **Release** build
+> with a real ad-hoc codesign step and explicit identifiers:
+>
+> ```sh
+> xcodebuild -project Adrafinil.xcodeproj -scheme Adrafinil -configuration Release \
+>   -destination 'generic/platform=macOS' CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- build
+> APP=~/Library/Developer/Xcode/DerivedData/Adrafinil-*/Build/Products/Release/Adrafinil.app
+> codesign -f -s - -i AdrafinilDaemon --options runtime "$APP/Contents/Library/LaunchAgents/AdrafinilDaemon"
+> codesign -f -s - -i AdrafinilHelper --options runtime "$APP/Contents/Library/LaunchDaemons/AdrafinilHelper"
+> codesign -f -s - -i glass.kagerou.adrafinil.cli --options runtime "$APP/Contents/Helpers/adrafinil"
+> codesign -f -s - --options runtime --preserve-metadata=identifier,entitlements "$APP"
+> ```
+>
+> (Xcode preserves the linker identifiers on embedded tools even with `CODE_SIGN_IDENTITY=-`, hence
+> the explicit re-sign. Debug builds also don't run from /Applications — the debug-dylib mechanism
+> trips hardened-runtime library validation.) Two follow-ups when replacing an ad-hoc install:
+> SMAppService registrations pin the exact ad-hoc cdhashes, so after swapping binaries the daemon
+> fails to spawn (`EX_CONFIG` / Launch Constraint Violation) until you run **Repair** in the app's
+> popover; and if you set `pmset disablesleep` manually, the helper will clear it — it owns that
+> pref and resets it on respawn so a leaked block can't pin the Mac awake forever.
+
 > ⚠️ **Do not let Xcode 26.4+ re-save the project file.** Opening the project in Xcode 26.4 (on a
 > macOS 26 machine) and accepting any project-format upgrade rewrites `objectVersion` back to `100`,
 > which locks Sequoia machines out again. If it happens, the fix is re-applying the one-line
